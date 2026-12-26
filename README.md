@@ -44,4 +44,5 @@ O site pronto sai na pasta `dist`.
 | `manifest.json`, `service-worker.js` | Instalação e uso sem internet |
 | `versao.js` | Data e commit da versão, preenchidos na publicação |
 | `scripts/gerar.mjs` | Lista o que vai para o site e grava a versão |
+| `arte/icone.svg` | Desenho original do ícone |
 | `icon-*.png`, `splash-*.png` | Ícones e telas de abertura |

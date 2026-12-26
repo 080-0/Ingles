@@ -14,6 +14,8 @@ if(novo===sw)throw Error("Não encontrei a VERSAO em service-worker.js");
 writeFileSync(new URL("service-worker.js",dist),novo);
 // Endereço único por versão: evita misturar arquivos novos com antigos do cache do navegador.
 const html=readFileSync(new URL("index.html",dist),"utf8");
-writeFileSync(new URL("index.html",dist),html.replace(/((?:src|href)="\.\/[\w-]+\.(?:js|css))"/g,`$1?v=${versao}"`));
+writeFileSync(new URL("index.html",dist),html.replace(/((?:src|href)="\.\/[\w-]+\.(?:js|css|png))"/g,`$1?v=${versao}"`));
+const mf=readFileSync(new URL("manifest.json",dist),"utf8");
+writeFileSync(new URL("manifest.json",dist),mf.replace(/(\.\/icon-[\w-]+\.png)"/g,`$1?v=${versao}"`));
 writeFileSync(new URL("versao.js",dist),`const BUILD=${JSON.stringify({commit,data})};\n`);
 console.log(`dist pronto: ${arquivos.length} arquivos, versão ${versao}`);
