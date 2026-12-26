@@ -1,0 +1,6 @@
+{
+ "name": "roteiro-ingles",
+ "private": true,
+ "type": "module",
+ "scripts": { "test": "node --test testes/*.test.mjs", "build": "node scripts/gerar.mjs" }
+}

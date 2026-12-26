@@ -35,14 +35,18 @@ O site pronto sai na pasta `dist`.
 
 ## Arquivos
 
-| Arquivo | Função |
+| Pasta ou arquivo | Função |
 | --- | --- |
-| `index.html`, `app.css`, `app.js` | Telas, visual e funcionamento |
-| `data.js` | As 12 semanas do roteiro |
-| `content.js` | Barril, técnicas, leituras e tempos mortos |
-| `store.js` | Dados salvos, backup e importação |
-| `manifest.json`, `service-worker.js` | Instalação e uso sem internet |
-| `versao.js` | Data e commit da versão, preenchidos na publicação |
-| `scripts/gerar.mjs` | Lista o que vai para o site e grava a versão |
+| `css/tokens.css` | Design system: cores, letra, espaços, cantos e tempos de animação |
+| `css/` (os demais) | Base, componentes, telas e movimento |
+| `dados/` | As 12 semanas, a biblioteca, as técnicas e as leituras |
+| `js/nucleo/` | Regras sem visual: dados salvos, plano, progresso e conquistas |
+| `js/ui/` | Peças visuais: ícones, Echo, anéis, medalhas e componentes |
+| `js/telas/` | Uma tela ou grupo de telas por arquivo |
+| `js/textos.js` | Saudações, comemorações e estágios de Echo |
+| `js/app.js` | Rotas, ações dos botões e atualização |
+| `service-worker.js` | Uso sem internet. Arquivo novo no site precisa entrar na lista `ARQUIVOS`; o teste avisa se faltar |
+| `scripts/gerar.mjs`, `versao.js` | Publicação e código da versão |
 | `arte/icone.svg` | Desenho original do ícone |
-| `icon-*.png`, `splash-*.png` | Ícones e telas de abertura |
+
+Para criar uma conquista, acrescente uma linha em `js/nucleo/conquistas.js`.

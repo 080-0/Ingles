@@ -1,0 +1,25 @@
+/* Design system: toda cor, medida, letra e tempo de animação do aplicativo nasce aqui. */
+:root{
+ color-scheme:light;
+ /* marca */
+ --marinho:#0b1533;--marinho-2:#16244f;--eletrico:#2d63ff;--eletrico-claro:#8fb0ff;--branco:#fff;
+ /* superfícies e texto */
+ --fundo:#f3f5fa;--carta:#fff;--poco:#e8ecf5;--linha:#dde2ee;--tinta:#0b1533;--tinta-2:#56607c;--link:#1f52ea;--foco:#2d63ff;
+ --barra:rgba(255,255,255,.84);--veu:rgba(6,11,28,.5);
+ /* paleta secundária: conquistas e indicadores */
+ --ambar:#f2a93b;--violeta:#8a74f0;--ciano:#35b6d9;--menta:#28b487;--coral:#f0705c;--certo:#15805e;
+ /* letra */
+ --titulo:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--texto:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+ --f1:32px;--f2:22px;--f3:17px;--f4:15px;--f5:13px;
+ /* espaço e forma */
+ --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:24px;--e6:32px;--r1:12px;--r2:18px;--r3:26px;--toque:48px;
+ --sombra:0 1px 2px rgba(11,21,51,.05),0 6px 18px rgba(11,21,51,.06);--sombra-alta:0 10px 34px rgba(11,21,51,.2);
+ /* movimento */
+ --t1:.12s;--t2:.24s;--t3:.42s;--t4:.8s;--suave:cubic-bezier(.2,.8,.2,1);--mola:cubic-bezier(.3,1.55,.5,1);
+}
+:root[data-theme=dark]{
+ color-scheme:dark;--marinho:#13204a;--marinho-2:#223367;
+ --fundo:#060b1c;--carta:#101936;--poco:#1b2647;--linha:#243056;--tinta:#f1f4ff;--tinta-2:#a3aeca;--link:#93b2ff;--foco:#93b2ff;
+ --barra:rgba(16,25,54,.86);--veu:rgba(0,0,0,.62);--certo:#4fd3a6;
+ --sombra:0 1px 0 rgba(255,255,255,.04) inset;--sombra-alta:0 10px 34px rgba(0,0,0,.5);
+}

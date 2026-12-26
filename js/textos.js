@@ -1,0 +1,8 @@
+// Textos que dão o tom do aplicativo, em um só lugar.
+export const APP="Roteiro de inglês";
+export const saudacao=h=>h<5?"Boa noite":h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
+export const ECHO={dormindo:"Echo está dormindo. Comece a atividade para acordá-lo.",despertando:"Echo está despertando.",ativo:"Echo está ativo, estudando com você.",comemorando:"Echo comemora: meta de hoje concluída.",evoluindo:"Echo evoluiu."};
+export const ESTAGIO_ECHO=[["Silêncio","Complete a primeira semana para acender o aro."],["Primeiros sons","Echo já arrisca as primeiras palavras."],["Palavras","Echo reconhece o que está ao redor."],["Frases","Echo junta as palavras e se faz entender."],["Conversa","Echo pergunta, responde e conta histórias."]];
+export const FESTA={dia:["15 minutos feitos","Hoje você ouviu, repetiu e usou inglês."],semana:n=>[`Semana ${n} completa`,"Mais uma parte do aro acendeu. Echo fala um pouco mais alto."],final:["Aro completo","As 12 semanas estão feitas. Hora de pedir o próximo ciclo."],conquista:n=>n>1?"Novas conquistas":"Nova conquista"};
+export const DEPOIS="Agora é só ouvir inglês nos tempos mortos.";
+export const FORA_DOS_15=[(l,a)=>`Reouça a ${l} e complete com vídeos do ${a}.`,(l,a,b)=>`Vídeos fáceis do ${b}. Se ficar perdido, troque por um mais simples.`,l=>`Reouça a ${l} só em áudio, na louça ou no trajeto.`,(l,a)=>`Vídeos do ${a} já vistos: repetir ajuda a fixar.`,()=>"Reouça a lição e as 5 frases da semana, tentando falar junto.",()=>"Um episódio de sitcom já visto, em inglês com legenda em português. É por prazer.",()=>"Livre: corrida, Hyrox, futebol ou IA em inglês, só para curtir."];
