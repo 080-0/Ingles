@@ -1,9 +1,10 @@
-// Conteúdos do barril, técnicas, leituras e tempos mortos. As 12 semanas ficam em data.js.
-const YT=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
-const CH={easy:"https://www.youtube.com/@EnglishAcquired/featured",easy2:"https://www.youtube.com/@englishfromthegroundup/featured"};
+// Conteúdos do barril, técnicas, leituras e tempos mortos. As 12 semanas ficam em semanas.js.
+import{V}from"./semanas.js";
+export const YT=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+export const CH={easy:"https://www.youtube.com/@EnglishAcquired/featured",easy2:"https://www.youtube.com/@englishfromthegroundup/featured"};
 const VOA=[[1,"Welcome!","1-welcome-/5781394"],[2,"Hello, I'm Anna!","2-hello-i-m-anna-/5781390"],[3,"I'm Here!","3-i-m-here-/5781387"],[4,"What Is It?","4-what-is-it-/5781382"],[5,"Where Are You?","5-where-are-you-/5781380"],[6,"Where Is the Gym?","6-where-is-the-gym-/5781378"],[7,"What Are You Doing?","7-what-are-you-doing-/5781372"],[8,"Are You Busy?","8-are-you-busy-/5781370"],[9,"Is It Cold?","9-is-it-cold-/5781346"],[10,"Come Over to My Place","10-come-over-to-my-place/5781340"],[11,"This Is My Neighborhood","11-this-is-my-neighborhood/5781342"],[21,"Can You Come to the Party?","21-can-you-come-to-the-party-/5789593"]];
 // Leituras próprias, disponíveis sem internet. Uma por semana, com a gramática da semana.
-const TEXTS=[
+export const TEXTS=[
 ["Before the race","Hi! I'm Leo. I'm a runner. I'm nervous today, but I'm happy too. You're a runner? Great! Are you ready? Good. Nice to meet you, my new friend. See you later!","Quem está nervoso e feliz ao mesmo tempo?"],
 ["Two coworkers","This is Ana. She's from Brazil. She's an engineer. This is Tom. He's from Canada. He isn't an engineer. He's a cook. They're neighbors, and they're good friends.","Tom é engenheiro?"],
 ["My small room","This is my bedroom. It's small, but it's clean. That is my desk. These are my books, and those are my shoes. My backpack is black. What's this? Oh, it's an old phone. It's broken.","O que está quebrado?"],
@@ -17,7 +18,7 @@ const TEXTS=[
 ["Weekend plans","Are you free on Saturday? I'm going to run in the morning. After that, I'm going to have a barbecue at home. It's going to be sunny. Do you want to come? Sounds good! What time? At noon. See you there!","O que vai acontecer depois da corrida?"],
 ["Yesterday","Yesterday was a good day. I woke up early and ran five kilometers. Then I went to work and had a long meeting. At night, I watched an episode of my favorite show. I didn't use subtitles, and I understood the story!","O que ele não usou à noite?"]
 ];
-const TECH=[
+export const TECH=[
 {id:"shadowing",n:"Shadowing",m:4,s:"Falar logo atrás do áudio",st:["Ouça a frase uma vez, sem falar.","Toque de novo e fale logo atrás da voz, quase ao mesmo tempo.","Imite ritmo e entonação, não só as palavras.","Repita 5 vezes e passe para a próxima."],e:"Usar um texto que você ainda não entende.",ph:1},
 {id:"chorusing",n:"Chorusing",m:3,s:"Repetir em coro, junto com a voz",st:["Escolha uma única frase curta.","Toque o áudio e fale exatamente junto.","Repita 10 vezes seguidas, sem parar para pensar.","Grave a última repetição no Gravador do iPhone e compare."],e:"Trocar de frase antes de ela sair natural.",ph:1},
 {id:"mining",n:"Sentence mining",m:8,s:"Garimpar frases para os flashcards",st:["Assista a 2 minutos de um vídeo que você já entende.","Pare quando ouvir uma frase com só uma palavra nova.","Anote a frase inteira, nunca a palavra solta.","Crie no máximo 5 cartões: frase na frente, sentido no verso."],e:"Colecionar palavras sem contexto.",p:"Destas frases em inglês, escolha 5 úteis para conversar, com no máximo uma palavra nova cada. Monte uma tabela com frase, tradução e um exemplo sobre corrida ou trabalho em almoxarifado.\n\nFrases: "},
@@ -29,12 +30,12 @@ const TECH=[
 {id:"lacunas",n:"Caça às lacunas",m:3,s:"Descobrir como dizer o que faltou",st:["Durante o dia, anote em português o que não soube dizer.","Escolha uma frase da lista.","Pergunte à IA a forma natural com o prompt abaixo.","Use a resposta em voz alta 3 vezes."],e:"Pesquisar dez frases e não usar nenhuma.",p:"Eu queria dizer em inglês: \"[frase em português]\". Dê a forma mais natural nos Estados Unidos, uma versão mais simples e uma pergunta para eu praticar a resposta."}
 ];
 // k: tipo de recomendação do momento
-const MOMENTS=[{id:"ida",n:"Trajeto de ida",h:"07:00",m:15,k:"licao"},{id:"casa",n:"Banho e louça",h:"12:30",m:10,k:"facil"},{id:"volta",n:"Trajeto de volta",h:"17:30",m:15,k:"facil2"},{id:"noite",n:"Antes de dormir",h:"21:30",m:5,k:"texto"}];
-const KINDS={licao:"Reouvir a lição da semana",facil:"Vídeo fácil: English Acquired",facil2:"Vídeo fácil: English from the Ground Up",texto:"Leitura da semana com áudio",mundo:"Meu mundo: esporte, séries, IA"};
-const CATS=["Curso","Input fácil","Corrida e Hyrox","Futebol","Sitcoms","Python","IA e dados","Dia a dia"];
-const TYPES={video:"Vídeo",podcast:"Podcast",serie:"Série",texto:"Texto"};
+export const MOMENTS=[{id:"ida",n:"Trajeto de ida",h:"07:00",m:15,k:"licao"},{id:"casa",n:"Banho e louça",h:"12:30",m:10,k:"facil"},{id:"volta",n:"Trajeto de volta",h:"17:30",m:15,k:"facil2"},{id:"noite",n:"Antes de dormir",h:"21:30",m:5,k:"texto"}];
+export const KINDS={licao:"Reouvir a lição da semana",facil:"Vídeo fácil: English Acquired",facil2:"Vídeo fácil: English from the Ground Up",texto:"Leitura da semana com áudio",mundo:"Meu mundo: esporte, séries, IA"};
+export const CATS=["Curso","Input fácil","Corrida e Hyrox","Futebol","Sitcoms","Python","IA e dados","Dia a dia"];
+export const TYPES={video:"Vídeo",podcast:"Podcast",serie:"Série",texto:"Texto"};
 const B=(id,t,ty,lv,cat,dur,u,w)=>({id,t,ty,lv,cat,dur,u,w});
-const BARREL=[
+export const BARREL=[
 ...VOA.map(v=>B("voa"+v[0],"VOA, lição "+v[0]+": "+v[1],"video",v[0]>12?"A2":"A1","Curso",10,V+v[2]+".html","Curso em inglês americano")),
 B("ea","English Acquired","video","A1","Input fácil",10,CH.easy,"Canal para iniciantes"),
 B("eg","English from the Ground Up","video","A1","Input fácil",10,CH.easy2,"Canal para iniciantes"),

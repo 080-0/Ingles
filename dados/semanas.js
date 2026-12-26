@@ -1,6 +1,6 @@
 // Cada palavra: inglês=português. 6 blocos de 12 por semana (um por dia, dias 1 a 6). As 5 primeiras de cada bloco são prioridade.
-const V="https://learningenglish.voanews.com/a/let-s-learn-english---level-1---lesson-";
-const WEEKS=[
+export const V="https://learningenglish.voanews.com/a/let-s-learn-english---level-1---lesson-";
+export const WEEKS=[
 {t:"Olá, eu sou o Mateus",goal:"Cumprimentar alguém, dizer seu nome e como você está.",
 voa:[1,"Welcome!",V+"1-welcome-/5781394.html"],
 g:{t:"I am / you are",x:"O verbo to be significa ser e estar. Na fala, quase sempre se junta: I am vira I'm, you are vira you're. A frase sempre precisa dizer quem: I'm, nunca só am.",e:["I'm Mateus.=Eu sou o Mateus.","I'm tired today.=Estou cansado hoje.","You're my friend.=Você é meu amigo.","Are you ready?=Você está pronto?"],no:"Am tired.",ok:"I'm tired."},
@@ -170,4 +170,3 @@ v:[["Quando foi","yesterday=ontem;last week=semana passada;last night=ontem à n
 ["Reagir a uma história","amazing=incrível;great=ótimo;terrible=terrível;really?=sério?;what happened?=o que aconteceu?;that's funny=que engraçado;that's too bad=que pena;congratulations=parabéns;how was it?=como foi?;awesome=demais;scary=assustador;lucky=sortudo"],
 ["Contar e lembrar","remember=lembrar;forget=esquecer;happen=acontecer;tell=contar;nothing=nada;something=algo;everyone=todo mundo;someone=alguém;place=lugar;thing=coisa;together=juntos;alone=sozinho"]]}
 ];
-if(typeof module!=="undefined")module.exports=WEEKS;

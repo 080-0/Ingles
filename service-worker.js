@@ -1,6 +1,6 @@
 // A VERSAO é trocada a cada publicação por scripts/gerar.mjs. Os dados do usuário ficam no IndexedDB e não são tocados aqui.
 const VERSAO="local",PREFIXO="roteiro-ingles-",CACHE=PREFIXO+VERSAO;
-const ARQUIVOS=["./index.html","./app.css","./versao.js","./data.js","./content.js","./store.js","./app.js","./manifest.json","./icon-32.png","./icon-180.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png"];
+const ARQUIVOS=["./index.html","./versao.js","./manifest.json","./css/base.css","./css/componentes.css","./css/movimento.css","./css/telas.css","./css/tokens.css","./dados/conteudos.js","./dados/semanas.js","./js/app.js","./js/nucleo/conquistas.js","./js/nucleo/plano.js","./js/nucleo/progresso.js","./js/nucleo/store.js","./js/telas/ajustes.js","./js/telas/biblioteca.js","./js/telas/hoje.js","./js/telas/imersao.js","./js/telas/jornada.js","./js/telas/progresso.js","./js/textos.js","./js/ui/componentes.js","./js/ui/echo.js","./js/ui/etapa.js","./js/ui/graficos.js","./js/ui/icones.js","./js/ui/medalhas.js","./icon-32.png","./icon-180.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS.map(a=>new Request(a+"?v="+VERSAO,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith(PREFIXO)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 // Botão "Atualizar agora" da versão 1.0.0, que ainda pode estar aberta no aparelho.
