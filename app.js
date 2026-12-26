@@ -1,12 +1,13 @@
 (async()=>{
-const APPV="1.0.0",$=i=>document.getElementById(i),view=$("view");
+const $=i=>document.getElementById(i),view=$("view");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const I={hoje:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/>',plano:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',imersao:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="6" rx="2"/><rect x="16.500" y="14" width="4.500" height="6" rx="2"/>',barril:'<ellipse cx="12" cy="5.500" rx="6" ry="2.500"/><path d="M6 5.500c-2 4-2 9 0 13 1 1.600 11 1.600 12 0 2-4 2-9 0-13M4.700 10c3 1.500 11.600 1.500 14.600 0M4.700 15c3 1.500 11.600 1.500 14.600 0"/>',progresso:'<path d="M5 20v-6M12 20V9M19 20V4"/>',gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/>',back:'<path d="M15 5l-7 7 7 7"/>',check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',star:'<path d="M12 4l2.500 5.100 5.500.8-4 3.900 1 5.500-5-2.600-5 2.600 1-5.500-4-3.900 5.500-.8z"/>',plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',edit:'<path d="M5 19l1-4L16 5l3 3L9 18z"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`,play='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>';
 const TABS=[["hoje","Hoje"],["semanas","Semanas","plano"],["imersao","Imersão"],["barril","Barril"],["progresso","Progresso"]];
 const DAYS=["Assistir e entender","Gramática e shadowing","Garimpar frases","Conversar com a IA","Escrever e corrigir","Interagir com um vídeo","Falar e revisar"];
-let S=await Store.load(),opened={},forward=false,just=null,extraNext=false,flt={ty:"",lv:"",cat:"",dur:"",fav:false},waiting=null,offlineOk=false,sheetDone=null;
-const save=async()=>{if(!await Store.save(S))toast("Não foi possível salvar. Exporte um backup.")};
+let S=await Store.load(),opened={},forward=false,just=null,extraNext=false,flt={ty:"",lv:"",cat:"",dur:"",fav:false},offlineOk=false,sheetDone=null;
+let saving=Promise.resolve();
+const save=()=>saving=Store.save(S).then(k=>{if(!k)toast("Não foi possível salvar. Exporte um backup.")});
 /* datas e números */
 const dk=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")},today=()=>dk(Date.now()),shift=(k,n)=>{const[a,b,c]=k.split("-");return dk(new Date(+a,b-1,+c+n,12))},toDate=k=>{const[a,b,c]=k.split("-");return new Date(+a,b-1,+c,12)};
 const id=(w,d)=>`w${w+1}d${d+1}`,wdOf=k=>k.match(/\d+/g).map(x=>x-1),A=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
@@ -76,7 +77,7 @@ barril(){return head("Barril",`<button class="icon" data-act="add" aria-label="A
 progresso(){const L=log(),[n,b]=streak(L),v=Object.values(L),a=v.reduce((s,x)=>s+x.a,0),l=v.reduce((s,x)=>s+x.l,0),t=new Date(),mon=shift(today(),-((t.getDay()+6)%7)),wk=o=>[0,1,2,3,4,5,6].map(i=>L[shift(mon,i+o)]||{a:0,l:0}),c=wk(0),su=x=>x.reduce((s,y)=>s+y.a+y.l,0),now=su(c),pre=su(wk(-7)),mx=Math.max(60,...c.map(x=>x.a+x.l));
  const weeks=[7,6,5,4,3,2,1,0].map(i=>[shift(mon,-7*i),su(wk(-7*i))]),mw=Math.max(60,...weeks.map(x=>x[1])),ks=Object.keys(L).sort().reverse();
  return head("Progresso",`<a class="icon" href="#ajustes" aria-label="Ajustes e backup">${ic("gear")}</a>`)+track()+`<div class="stats"><div class="stat"><b>${n}</b><span>${n==1?"dia seguido":"dias seguidos"}<br>Recorde: ${b}</span></div><div class="stat"><b>${total()}</b><span>${total()==1?"dia concluído":"dias concluídos"}<br>de 84</span></div><div class="stat"><b>${a}</b><span>minutos ativos</span></div><div class="stat"><b>${l}</b><span>minutos de escuta</span></div></div><h2>Esta semana</h2><div class="card"><h3>${now} minutos</h3><p class="soft small">${pre?`Semana passada: ${pre} minutos`:"Sem registro na semana passada"}</p><div class="chart" role="img" aria-label="Minutos por dia: ${c.map((x,i)=>["segunda","terça","quarta","quinta","sexta","sábado","domingo"][i]+" "+(x.a+x.l)).join(", ")}">${c.map((x,i)=>`<div>${x.a+x.l||""}${x.l?`<i class="l" style="height:${x.l/mx*100}px"></i>`:""}${x.a?`<i class="a" style="height:${x.a/mx*100}px"></i>`:""}<span>${"STQQSSD"[i]}</span></div>`).join("")}</div><p class="key"><span><i></i>Ativos</span><span><i class="l"></i>Escuta</span></p></div><h2>Evolução semanal</h2><div class="card"><p class="soft small">Minutos nas últimas 8 semanas</p><div class="chart" role="img" aria-label="${weeks.map(x=>toDate(x[0]).toLocaleDateString("pt-BR",{day:"numeric",month:"numeric"})+": "+x[1]+" min").join(", ")}">${weeks.map(x=>`<div>${x[1]||""}${x[1]?`<i class="a" style="height:${x[1]/mw*100}px"></i>`:""}<span>${toDate(x[0]).toLocaleDateString("pt-BR",{day:"numeric",month:"numeric"})}</span></div>`).join("")}</div></div><h2>Histórico</h2>`+(ks.length?ks.slice(0,60).map(k=>`<div class="list"><div class="row"><span><h3>${k==today()?"Hoje":toDate(k).toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"long"})}</h3><small>${L[k].a+L[k].l} min</small></span></div>${L[k].it.sort((x,y)=>x[0]-y[0]).map(e=>`<div class="row"><span>${esc(e[1])}<small>${e[2]}</small></span><small style="flex:none">${e[3]} min</small></div>`).join("")}</div>`).join(""):`<div class="card"><p>Conclua a primeira atividade e ela aparece aqui.</p></div>`)},
-ajustes(){return back("#progresso","Progresso")+head("Ajustes")+`<h2>Aparência</h2><div class="seg">${[["auto","Automática"],["light","Clara"],["dark","Escura"]].map(x=>`<button data-act="theme" data-v="${x[0]}" aria-pressed="${S.theme==x[0]}">${x[1]}</button>`).join("")}</div><h2>Backup</h2><div class="card"><p class="small">${S.backupAt?"Último backup: "+new Date(S.backupAt).toLocaleString("pt-BR",{dateStyle:"long",timeStyle:"short"})+".":"Nenhum backup ainda."} Seu progresso fica só neste aparelho. O arquivo JSON serve para guardar uma cópia ou levar para outro.</p><button class="btn" style="margin-top:14px" data-act="export">Exportar backup</button><button class="btn alt" data-act="import">Importar backup</button><input type="file" id="file" accept=".json,application/json" hidden><div class="pair"><button class="btn alt" data-act="copyBk">Copiar texto</button><button class="btn alt" data-act="paste">Colar texto</button></div>${Store.undo()?`<button class="btn alt" style="margin-top:10px" data-act="undoImp">Desfazer última importação</button>`:""}</div><h2>Aplicativo</h2><div class="list"><div class="row"><span>Uso sem internet<small>${offlineOk?"Pronto. Telas, textos e checklists abrem offline. Vídeos e podcasts precisam de conexão.":"Preparando. Mantenha o app aberto com internet por um instante."}</small></span></div><div class="row"><span>Versão ${APPV}<small>Atualizar não apaga seus dados.</small></span></div><button class="row" data-act="update" style="color:var(--hot)"><span>Buscar atualização</span></button></div>`},
+ajustes(){return back("#progresso","Progresso")+head("Ajustes")+`<h2>Aparência</h2><div class="seg">${[["auto","Automática"],["light","Clara"],["dark","Escura"]].map(x=>`<button data-act="theme" data-v="${x[0]}" aria-pressed="${S.theme==x[0]}">${x[1]}</button>`).join("")}</div><h2>Backup</h2><div class="card"><p class="small">${S.backupAt?"Último backup: "+new Date(S.backupAt).toLocaleString("pt-BR",{dateStyle:"long",timeStyle:"short"})+".":"Nenhum backup ainda."} Seu progresso fica só neste aparelho. O arquivo JSON serve para guardar uma cópia ou levar para outro.</p><button class="btn" style="margin-top:14px" data-act="export">Exportar backup</button><button class="btn alt" data-act="import">Importar backup</button><input type="file" id="file" accept=".json,application/json" hidden><div class="pair"><button class="btn alt" data-act="copyBk">Copiar texto</button><button class="btn alt" data-act="paste">Colar texto</button></div>${Store.undo()?`<button class="btn alt" style="margin-top:10px" data-act="undoImp">Desfazer última importação</button>`:""}</div><h2>Aplicativo</h2><div class="list"><div class="row"><span>Uso sem internet<small>${offlineOk?"Pronto. Telas, textos e checklists abrem offline. Vídeos e podcasts precisam de conexão.":"Preparando. Mantenha o app aberto com internet por um instante."}</small></span></div><div class="row"><span>Versão instalada<small>${BUILD.data?new Date(BUILD.data).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})+" · ":""}${esc(BUILD.commit)}</small></span></div><button class="row" data-act="update" style="color:var(--hot)"><span>Atualizar app<small>Baixa a versão mais recente. Seu progresso não é apagado.</small></span></button></div>`},
 sessao(){const t=sess(),[w,d]=wdOf(t.k),p=plan(w,d),s=p[t.i];return back(`#dia-${w+1}-${d+1}`,"Sair da sessão")+`<p class="soft">Etapa ${t.i+1} de ${p.length}</p><h1 style="margin-top:2px">${esc(s[1])}</h1><div class="rail" style="margin-top:14px"><i style="width:${t.i/p.length*100}%"></i></div><div class="time" id="clock" role="timer"></div><div class="pair" style="margin:0 0 16px"><button class="btn alt" data-act="pause">${t.end?"Pausar":"Continuar"}</button><button class="btn" data-act="stepDone">Concluir etapa</button></div><div class="card"><div class="sb" style="padding:0">${s[2]}</div></div>`}
 };
 const seg=x=>`<div class="seg"><a href="#imersao" ${x=="a"?'aria-current="page"':""}>Ativa</a><a href="#tempos" ${x=="t"?'aria-current="page"':""}>Tempos mortos</a></div>`;
@@ -120,6 +121,16 @@ let incoming=null;
 function receive(t){try{incoming=Store.parse(t)}catch(e){return sheet(`<h2>Backup não importado</h2><p>${esc(e.message)} Seus dados atuais continuam intactos.</p><button class="btn" data-act="shut">Fechar</button>`)}
  const n=Object.values(incoming.steps).reduce((a,x)=>a+Object.keys(x).length,0);sheet(`<h2>Importar backup</h2><p>Salvo em ${incoming.savedAt?new Date(incoming.savedAt).toLocaleString("pt-BR",{dateStyle:"long",timeStyle:"short"}):"data desconhecida"}, com ${n} ${n==1?"atividade concluída":"atividades concluídas"}.</p><button class="btn" data-act="merge">Juntar com o que já tenho</button><button class="btn alt" data-act="replace">Substituir meus dados</button><button class="btn alt" data-act="shut">Cancelar</button>`)}
 async function apply(s){Store.keepUndo(S);S=s;await save();incoming=null;shut();opened={};theme();render();toast("Backup importado")}
+/* botão "Atualizar app": troca só os arquivos deste aplicativo. Outros sites do mesmo endereço github.io ficam intactos. */
+async function atualizarApp(){
+ if(!navigator.onLine)return toast("Conecte-se à internet para atualizar.");
+ toast("Atualizando...");await saving;const base=new URL("./",location.href).href;
+ try{const t=await fetch(base+"service-worker.js",{cache:"no-store"});if(!t.ok)throw Error(t.status)}catch(e){return toast("Não foi possível baixar agora. Tente mais tarde.")}
+ try{const r=await navigator.serviceWorker?.getRegistration(base);if(r&&r.scope===base)await r.unregister();
+  if(self.caches)for(const k of await caches.keys())if(k.startsWith(Store.APP+"-"))await caches.delete(k)}catch(e){}
+ try{await fetch(base,{cache:"reload"})}catch(e){}
+ try{sessionStorage.setItem(Store.APP+":manual","1")}catch(e){}
+ location.reload()}
 /* ações */
 const ACT={
 back(b,e){if(history.length>1&&hist>0){e.preventDefault();history.back()}},
@@ -146,10 +157,9 @@ export:exportar,import(){$("file").click()},copyBk(){cp(dump())},
 paste(){sheet(`<h2>Colar backup</h2><form data-form="paste"><label class="f">Texto do backup<textarea id="pt" rows="6" required autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></label><button class="btn">Continuar</button><button type="button" class="btn alt" data-act="shut">Cancelar</button></form>`)},
 merge(){apply(Store.merge(S,incoming))},replace(){apply(incoming)},
 async undoImp(){const u=Store.undo();if(!u)return;S=Store.normalize(u);Store.dropUndo();await save();opened={};theme();render();toast("Importação desfeita")},
-shut,async update(){if(!navigator.onLine)return toast("Conecte-se à internet para atualizar.");const r=await navigator.serviceWorker?.getRegistration();if(!r)return toast("Atualização indisponível aqui.");try{await r.update()}catch(e){return toast("Não foi possível verificar agora.")}if(!r.installing&&!r.waiting)toast("Você já tem a versão mais recente.")},
-reload(){shut();if(waiting){refresh=true;waiting.postMessage("ativar")}}
+shut,update:atualizarApp
 };
-let hist=0,refresh=false;
+let hist=0;
 document.addEventListener("click",e=>{const s=e.target.closest("[data-say]");if(s){say(s.dataset.say);if(s.classList.contains("word"))s.classList.toggle("show");return}
  const b=e.target.closest("[data-act]");if(b)return ACT[b.dataset.act](b,e);
  const a=e.target.closest('a[target="_blank"]');if(a&&!navigator.onLine){e.preventDefault();toast("Este conteúdo precisa de internet.")}});
@@ -161,15 +171,24 @@ document.addEventListener("submit",e=>{e.preventDefault();const f=e.target.datas
 addEventListener("hashchange",()=>{hist++;nav()});
 // outra aba aberta: usa sempre o dado mais novo
 addEventListener("storage",async e=>{if(e.key==Store.KEY){S=await Store.load();theme();render()}});
-let seen=today();document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(seen!=today()){seen=today();extraNext=false;render()}clock();navigator.serviceWorker?.getRegistration().then(r=>r&&navigator.onLine&&r.update()).catch(()=>{})});
-addEventListener("online",()=>{toast("Conexão de volta");navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})});addEventListener("offline",()=>toast("Sem internet. Seu progresso continua sendo salvo."));
+let seen=today();document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(seen!=today()){seen=today();extraNext=false;render()}clock()});
+addEventListener("online",()=>{toast("Conexão de volta");procurar()});addEventListener("offline",()=>toast("Sem internet. Seu progresso continua sendo salvo."));
 theme();nav();$("splash").classList.add("off");setTimeout(()=>$("splash").remove(),500);
 navigator.storage?.persist?.().catch(()=>{});
-/* service worker */
+let volta=0,manual=false;try{volta=Number(sessionStorage.getItem(Store.APP+":rolagem"));manual=!!sessionStorage.getItem(Store.APP+":manual");sessionStorage.removeItem(Store.APP+":rolagem");sessionStorage.removeItem(Store.APP+":manual")}catch(e){}
+if(volta)scrollTo(0,volta-1);if(volta||manual)toast("Aplicativo atualizado")
+/* service worker: baixa a versão nova sozinho e recarrega uma única vez */
+let reg=null;
+function procurar(){if(reg&&navigator.onLine)reg.update().catch(()=>{})}
 if("serviceWorker"in navigator){
- const ask=w=>{waiting=w;if(!$("sheet").open)sheet(`<h2>Atualização pronta</h2><p>Seu progresso continua salvo.</p><button class="btn" data-act="reload">Atualizar agora</button><button class="btn alt" data-act="shut">Depois</button>`)};
- navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refresh){refresh=false;location.reload()}});
- try{const r=await navigator.serviceWorker.register("./service-worker.js",{scope:"./",updateViaCache:"none"});if(r.waiting&&navigator.serviceWorker.controller)ask(r.waiting);
- r.addEventListener("updatefound",()=>{const w=r.installing;w.addEventListener("statechange",()=>{if(w.state=="installed"&&navigator.serviceWorker.controller)ask(w)})});
- await navigator.serviceWorker.ready;offlineOk=true;if(route()[0]=="ajustes")render()}catch(e){console.warn("Modo offline indisponível",e)}}
+ const sw=navigator.serviceWorker;const inicio=Date.now();let tinha=!!sw.controller,recarregou=false,pendente=false;
+ const digitando=()=>$("sheet").open||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"");
+ async function recarregar(){if(recarregou)return;if(digitando()){pendente=true;return}recarregou=true;await saving;try{sessionStorage.setItem(Store.APP+":rolagem",Math.round(scrollY)+1)}catch(e){}location.reload()}
+ sw.addEventListener("controllerchange",()=>{if(tinha&&!(manual&&Date.now()-inicio<15e3))recarregar();tinha=true});
+ const retomar=()=>setTimeout(()=>{if(pendente)recarregar()},400);
+ $("sheet").addEventListener("close",retomar);document.addEventListener("focusout",retomar);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")procurar()});
+ setInterval(procurar,30*6e4);
+ try{reg=await sw.register("./service-worker.js",{scope:"./",updateViaCache:"none"});procurar();
+ await sw.ready;offlineOk=true;if(route()[0]=="ajustes")render()}catch(e){console.warn("Modo offline indisponível",e)}}
 })();
